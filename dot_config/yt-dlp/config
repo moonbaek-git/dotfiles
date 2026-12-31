@@ -1,0 +1,6 @@
+--cookies-from-browser firefox
+-f "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/bv*[height<=1080]+ba/b[height<=1080]"
+--merge-output-format mp4
+-P "~/Downloads"
+-o "%(title).60s.%(ext)s"
+--exec "after_move:ffmpeg -y -err_detect ignore_err -i {} -c copy -movflags +faststart {}.fixed.mp4 && move /Y {}.fixed.mp4 {}"
