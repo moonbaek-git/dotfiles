@@ -3,4 +3,8 @@
 --merge-output-format mp4
 -P "~/Downloads"
 -o "%(title).60s.%(ext)s"
+{{- if eq .chezmoi.os "windows" }}
 --exec "after_move:ffmpeg -y -err_detect ignore_err -i {} -c copy -movflags +faststart {}.fixed.mp4 && move /Y {}.fixed.mp4 {}"
+{{- else }}
+--exec "after_move:ffmpeg -y -err_detect ignore_err -i {} -c copy -movflags +faststart {}.fixed.mp4 && mv -f {}.fixed.mp4 {}"
+{{- end }}
